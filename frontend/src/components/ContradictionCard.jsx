@@ -39,7 +39,7 @@ export default function ContradictionCard({ contradiction }) {
         {/* Source A Card */}
         <div className="contradiction-source-card source-a">
           <div className="source-meta">
-            <span className="source-label uppercase font-accent">{source_a || "Reddit PK"}</span>
+            <span className="source-label uppercase font-accent">{source_a || "Source A"}</span>
             <span className="credibility-badge badge-green">
               Credibility: {(credibility_a * 10).toFixed(1)}/10
             </span>
@@ -59,7 +59,7 @@ export default function ContradictionCard({ contradiction }) {
         {/* Source B Card */}
         <div className="contradiction-source-card source-b">
           <div className="source-meta">
-            <span className="source-label uppercase font-accent">{source_b || "Trustpilot Global"}</span>
+            <span className="source-label uppercase font-accent">{source_b || "Source B"}</span>
             <span className="credibility-badge badge-red">
               Credibility: {(credibility_b * 10).toFixed(1)}/10
             </span>
@@ -77,7 +77,7 @@ export default function ContradictionCard({ contradiction }) {
       {/* Resolution Path */}
       <div className="resolution-card">
         <div className="resolution-badge badge-purple uppercase">
-          Resolved: {resolution_type?.replace("_", " ") || "geographic gap"}
+          Resolved: {resolution_type?.replace("_", " ") || "unknown"}
         </div>
         <h4 className="resolution-title">Resolution Path Explanation</h4>
         <p className="resolution-description">{resolution}</p>

@@ -1,206 +1,311 @@
 {
-  "domain": "invoicing tools for Pakistani freelancers",
-  "run_id": "run_8191",
+  "domain": "informaative reel app",
+  "run_id": "run_17756",
   "status": "completed",
-  "latency_ms": 4582,
-  "cost_usd": 0.00069,
-  "filter_summary": "Filtered 11 posts, kept 50 signals",
-  "from_cache": false,
+  "latency_ms": 24765,
+  "cost_usd": 0.001,
+  "filter_summary": "Filtered 75 posts, kept 7 signals",
   "before_state": {
-    "raw_complaint_count": 61,
+    "status": "raw_complaints",
+    "signal_clarity": "low",
+    "product_opportunity": "unknown",
+    "next_step": "undefined",
+    "raw_complaint_count": 82,
     "sources_fetched": [
       "reddit",
-      "hackernews",
-      "trends",
-      "trustpilot",
-      "mock_feed"
-    ],
-    "insight": "none"
+      "hackernews"
+    ]
   },
   "after_state": {
-    "kept_complaint_count": 50,
+    "status": "opportunity_mapped",
+    "signal_clarity": "high",
+    "product_opportunity": "N/A",
+    "next_step": "N/A",
+    "kept_complaint_count": 7,
     "pain_themes": [
       {
-        "theme_id": "theme_fin_1",
-        "title": "No PKR-native invoicing tool",
-        "description": "Freelancers cannot find an invoicing tool that natively supports Pakistani rupees, local bank direct transfers, or FBR tax forms, causing significant compliance headaches.",
-        "complaint_count": 9,
+        "theme_id": "theme_1",
+        "title": "Low Conversion Despite Marketing Efforts",
+        "description": "Many app developers struggle to convert significant marketing efforts or high view counts into actual user downloads or sales. This leads to wasted resources and app failure despite considerable work on promotion.",
+        "complaint_count": 2,
         "severity": "high",
         "sample_complaints": [
-          "Can't find affordable invoicing with PKR support",
-          "QuickBooks pricing is in USD and doesn't support local bank direct integration"
+          {
+            "text": "How my app failed even after 8 months of marketing i had a fitness ai app. it got a total of 16 downloads in 8 months i worked hard on marketing alot.",
+            "url": "https://reddit.com/r/SaaS/comments/1sfrapb/how_my_app_failed_even_after_8_months_of_marketing/",
+            "source": "reddit",
+            "subreddit": "SaaS",
+            "score": 56,
+            "author": "hiten1818726363"
+          },
+          {
+            "text": "50k views \u2192 0 sales, then 2 sales from manual replies. how would you scale this? i\u2019m sharing the full journey so far because i\u2019m at the point where building is the easy part and",
+            "url": "https://reddit.com/r/startups/comments/1q44w91/50k_views_0_sales_then_2_sales_from_manual/",
+            "source": "reddit",
+            "subreddit": "startups",
+            "score": 7,
+            "author": "itsTimeToDuel2"
+          }
         ],
         "dominant_source": "reddit"
       },
       {
-        "theme_id": "theme_fin_2",
-        "title": "Exorbitant payment processing fees",
-        "description": "Freelancers and agencies lose up to 5% of their total contract earnings to international payment platforms (Payoneer, Stripe via US LLC) in withdrawal fees and bad conversion spreads.",
-        "complaint_count": 8,
-        "severity": "high",
-        "sample_complaints": [
-          "Every payment gateway charges 3%+ for international transfers",
-          "USD earnings get converted at terrible rates by local retail banks"
-        ],
-        "dominant_source": "mock_feed"
-      },
-      {
-        "theme_id": "theme_fin_3",
-        "title": "Missing local escrow mechanisms",
-        "description": "No trusted domestic transaction system exists to protect local independent workers from non-paying clients for local B2B jobs.",
-        "complaint_count": 5,
+        "theme_id": "theme_2",
+        "title": "Effective Short-Form Video Marketing",
+        "description": "Short-form video platforms like Instagram Reels and TikTok are powerful channels for app promotion and user acquisition. However, finding and executing a successful strategy remains a significant challenge for many developers.",
+        "complaint_count": 3,
         "severity": "medium",
         "sample_complaints": [
-          "Too many local clients run away without paying after the work is done",
-          "Upwork and Fiverr fees are too expensive for small local jobs"
+          {
+            "text": "Last week I posted a reel on IG (@tonnozfpv) reviewing a GitHub repo that make sounds when you slap your MacBook. It made $5K in 3 days.",
+            "url": "https://reddit.com/r/SaaS/comments/1s41iv8/i_made_an_app_that_moans_when_you_slap_your/",
+            "source": "reddit",
+            "subreddit": "SaaS",
+            "score": 1344,
+            "author": "tonnoz"
+          },
+          {
+            "text": "Detailed breakdown of a TikTok growth strategy that drove massive views and downloads for a fitness app",
+            "url": "https://reddit.com/r/Entrepreneur/comments/1pin982/detailed_breakdown_of_a_tiktok_growth_strategy/",
+            "source": "reddit",
+            "subreddit": "entrepreneur",
+            "score": 15,
+            "author": "LarryLegend337"
+          },
+          {
+            "text": "Don't sleep on IG Reels, got my first 25 subscribers there",
+            "url": "https://reddit.com/r/SaaS/comments/1tdguv3/dont_sleep_on_ig_reels_got_my_first_25/",
+            "source": "reddit",
+            "subreddit": "SaaS",
+            "score": 13,
+            "author": "SameProcedure3173"
+          }
+        ],
+        "dominant_source": "reddit"
+      },
+      {
+        "theme_id": "theme_3",
+        "title": "Pre-Launch Idea Validation",
+        "description": "Developers seek cost-effective methods to validate app ideas and market interest before committing to extensive coding. Early validation through ads or waitlists helps mitigate the risk of building an unwanted product.",
+        "complaint_count": 1,
+        "severity": "medium",
+        "sample_complaints": [
+          {
+            "text": "I spent ~$45 on Instagram ads to validate my app idea before writing any code. Here's my exact setup, results, and what I'd do differently.",
+            "url": "https://reddit.com/r/startups/comments/1s9e4sj/i_spent_45_on_instagram_ads_to_validate_my_app/",
+            "source": "reddit",
+            "subreddit": "startups",
+            "score": 36,
+            "author": "AiotexOfficial"
+          }
         ],
         "dominant_source": "reddit"
       }
     ],
-    "contradiction": {
-      "detected": true,
-      "statement_a": "Reddit: Pakistani freelancers cannot find any invoicing software that supports PKR rupees or local bank settlements, making billing extremely painful.",
-      "statement_b": "Trustpilot: QuickBooks rates 4.5/5 stars globally with reviews praising direct Chase bank integrations, automatic US tax declarations, and smooth credit card invoicing.",
-      "source_a": "reddit",
-      "source_b": "trustpilot",
-      "credibility_a": 0.8,
-      "credibility_b": 0.4,
-      "resolution": "Trustpilot reviews represent standard US/European-market feedback. QuickBooks does not support Pakistani bank accounts natively, cannot invoice in PKR, and lacks local FBR tax compliance. An unmet geographic product gap is confirmed.",
-      "resolution_type": "geographic_gap"
+    "contradictions": {
+      "detected": false,
+      "contradictions": [],
+      "stale_sources_flagged": [],
+      "overall_signal_consistency": "consistent",
+      "contradiction_summary": "Insufficient high-credibility data for contradiction analysis"
     },
-    "opportunity_score": 8.2,
-    "score_breakdown": {
-      "tam_score": 10.0,
-      "competition_score": 7.0,
-      "sdg_alignment_score": 8.5,
-      "feasibility_score": 7.1
-    },
+    "opportunity_score": "N/A",
     "action_chain": [
       {
-        "step": 1,
-        "action": "VALIDATE",
-        "status": "completed",
+        "id": "action_1_validate",
+        "title": "VALIDATE",
+        "status": "skipped",
         "input_state": {
-          "domain": "invoicing tools for Pakistani freelancers"
+          "dominant_theme": "Low Conversion Despite Marketing Efforts",
+          "complaint_count": 6
         },
-        "output_state": {
-          "competitors_found": 3,
-          "pk_gap_confirmed": true,
-          "competitor_names": [
-            "QuickBooks",
-            "Wave Accounting",
-            "FreshBooks"
-          ]
+        "output_state": {},
+        "constraint_check": {
+          "passed": false,
+          "violated": "Insufficient signal: 6 < 10",
+          "adjustment": "Broadening search domain recommended"
         },
         "duration_ms": 0,
-        "cost_usd": 0.0005
+        "cost_usd": 0.0,
+        "artifact": null,
+        "retry_count": 0
       },
       {
-        "step": 2,
-        "action": "SCORE",
-        "status": "completed",
-        "input_state": {
-          "complaint_count": 22,
-          "pk_gap": true
-        },
-        "output_state": {
-          "opportunity_score": 8.2,
-          "tam_score": 10.0,
-          "competition_score": 7.0,
-          "sdg_alignment_score": 8.5,
-          "feasibility_score": 7.1,
-          "constraint_violations": []
-        },
-        "duration_ms": 0,
-        "cost_usd": 0.0004
-      },
-      {
-        "step": 3,
-        "action": "BRIEF",
-        "status": "completed",
-        "input_state": {
-          "score": 8.2
-        },
-        "output_state": {
-          "name": "PaySlip PK",
-          "tagline": "Invoice in PKR. Get settled in 24 hours.",
-          "problem": "Pakistani freelancers lose 5% in fees and face weeks of delays withdrawing USD earnings to PKR retail bank accounts.",
-          "persona": "Independent Pakistani freelancers earning $500\u2013$3000/month on international contract platforms.",
-          "core_features": [
-            "PKR-native invoice generation with automated local FBR tax withholding tags",
-            "Direct bank settlements with Pakistani retail banks (HBL, Meezan, UBL) under 24 hours",
-            "Multi-currency virtual receiving accounts with real-time interbank conversion rates"
-          ],
-          "tech_stack": "React + Python FastAPI + 1Link Bank APIs + HBL Payment Gateway",
-          "mvp_timeline": "6 weeks",
-          "sdg_badge": "SDG 8 \u2014 Decent Work & Economic Growth"
-        },
-        "duration_ms": 0,
-        "cost_usd": 0.0008
-      },
-      {
-        "step": 4,
-        "action": "SIMULATE",
-        "status": "completed",
-        "input_state": {
-          "brief": "MVP spec"
-        },
-        "output_state": {
-          "projected_reach": 12299,
-          "estimated_signups": 344,
-          "recommended_post_title": "We analyzed 170 customer complaints to find Pakistan's biggest market gap in invoicing tools for Pakistani freelancers \u2014 here's what we found"
-        },
-        "duration_ms": 0,
-        "cost_usd": 0.0003
-      },
-      {
-        "step": 5,
-        "action": "MONITOR",
-        "status": "completed",
+        "id": "action_2_score",
+        "title": "SCORE",
+        "status": "skipped",
         "input_state": {},
-        "output_state": {
-          "revalidation_date": "2026-06-17",
-          "signals": [
-            "Reddit r/pakistan weekly complaint volume for 'invoicing tools for Pakistani freelancers'",
-            "Google Trends PK search interest for 'invoicing tools for Pakistani freelancers'",
-            "New competitor launches on ProductHunt",
-            "State Bank of Pakistan (SBP) or 1Link payment rail regulation updates"
-          ],
-          "monthly_cost_usd": 0.09
+        "output_state": {},
+        "constraint_check": {
+          "passed": false,
+          "violated": "Upstream action failed",
+          "adjustment": null
         },
         "duration_ms": 0,
-        "cost_usd": 0.0002
+        "cost_usd": 0.0,
+        "artifact": null,
+        "retry_count": 0
+      },
+      {
+        "id": "action_3_brief",
+        "title": "BRIEF",
+        "status": "rolled_back",
+        "input_state": {},
+        "output_state": {},
+        "constraint_check": {
+          "passed": false,
+          "violated": "Upstream action failed",
+          "adjustment": "Rollback"
+        },
+        "duration_ms": 0,
+        "cost_usd": 0.0,
+        "artifact": null,
+        "retry_count": 0
+      },
+      {
+        "id": "action_4_simulate",
+        "title": "SIMULATE",
+        "status": "rolled_back",
+        "input_state": {},
+        "output_state": {},
+        "constraint_check": {
+          "passed": false,
+          "violated": "Upstream action failed",
+          "adjustment": "Rollback"
+        },
+        "duration_ms": 0,
+        "cost_usd": 0.0,
+        "artifact": null,
+        "retry_count": 0
+      },
+      {
+        "id": "action_5_monitor",
+        "title": "MONITOR",
+        "status": "completed",
+        "input_state": {
+          "domain": "informaative reel app"
+        },
+        "output_state": {
+          "revalidation_in": "30 days",
+          "revalidation_date": "2026-06-18"
+        },
+        "constraint_check": {
+          "passed": true,
+          "violated": null,
+          "adjustment": null
+        },
+        "duration_ms": 0,
+        "cost_usd": 0.0,
+        "artifact": {
+          "revalidation_trigger": "30 days",
+          "revalidation_date": "2026-06-18",
+          "monitoring_signals": [
+            "Reddit complaint volume for 'informaative reel app'",
+            "Google Trends interest score change > 20%",
+            "New competitors launched in space",
+            "SDG funding announcements"
+          ],
+          "monthly_cost_usd": 0.05
+        },
+        "retry_count": 0
       }
     ],
-    "product_brief": {
-      "name": "PaySlip PK",
-      "tagline": "Invoice in PKR. Get settled in 24 hours.",
-      "problem": "Pakistani freelancers lose 5% in fees and face weeks of delays withdrawing USD earnings to PKR retail bank accounts.",
-      "persona": "Independent Pakistani freelancers earning $500\u2013$3000/month on international contract platforms.",
-      "core_features": [
-        "PKR-native invoice generation with automated local FBR tax withholding tags",
-        "Direct bank settlements with Pakistani retail banks (HBL, Meezan, UBL) under 24 hours",
-        "Multi-currency virtual receiving accounts with real-time interbank conversion rates"
-      ],
-      "tech_stack": "React + Python FastAPI + 1Link Bank APIs + HBL Payment Gateway",
-      "mvp_timeline": "6 weeks",
-      "sdg_badge": "SDG 8 \u2014 Decent Work & Economic Growth"
-    },
-    "gtm_simulation": {
-      "projected_reach": 12299,
-      "estimated_signups": 344,
-      "recommended_post_title": "We analyzed 170 customer complaints to find Pakistan's biggest market gap in invoicing tools for Pakistani freelancers \u2014 here's what we found"
-    },
+    "product_brief": null,
+    "gtm_simulation": null,
     "monitoring_plan": {
-      "revalidation_date": "2026-06-17",
-      "signals": [
-        "Reddit r/pakistan weekly complaint volume for 'invoicing tools for Pakistani freelancers'",
-        "Google Trends PK search interest for 'invoicing tools for Pakistani freelancers'",
-        "New competitor launches on ProductHunt",
-        "State Bank of Pakistan (SBP) or 1Link payment rail regulation updates"
+      "revalidation_trigger": "30 days",
+      "revalidation_date": "2026-06-18",
+      "monitoring_signals": [
+        "Reddit complaint volume for 'informaative reel app'",
+        "Google Trends interest score change > 20%",
+        "New competitors launched in space",
+        "SDG funding announcements"
       ],
-      "monthly_cost_usd": 0.09
+      "monthly_cost_usd": 0.05
     }
   },
-  "trace_file": "painmap_trace.json"
+  "trace_file": "painmap_trace.json",
+  "chain_status": "completed",
+  "reddit_sources": [
+    {
+      "title": "I made an app that moans when you slap your MacBook. It made $5K in 3 days.",
+      "url": "https://reddit.com/r/SaaS/comments/1s41iv8/i_made_an_app_that_moans_when_you_slap_your/",
+      "score": 1344,
+      "subreddit": "SaaS",
+      "comments": 486,
+      "post_id": "1s41iv8"
+    },
+    {
+      "title": "My non-AI app made $8000 USD in 2 months. Here\u2019s how I did it",
+      "url": "https://reddit.com/r/SaaS/comments/1kakpmh/my_nonai_app_made_8000_usd_in_2_months_heres_how/",
+      "score": 1254,
+      "subreddit": "SaaS",
+      "comments": 321,
+      "post_id": "1kakpmh"
+    },
+    {
+      "title": "What I learned from a fun side project that NET me over $12,000 in Feb. Ride Along and answers.",
+      "url": "https://reddit.com/r/Entrepreneur/comments/11t9wmx/what_i_learned_from_a_fun_side_project_that_net/",
+      "score": 520,
+      "subreddit": "entrepreneur",
+      "comments": 127,
+      "post_id": "11t9wmx"
+    },
+    {
+      "title": "How I developed 6 niche apps that together generated over $3k in profit per day",
+      "url": "https://reddit.com/r/startups/comments/1d3d533/how_i_developed_6_niche_apps_that_together/",
+      "score": 460,
+      "subreddit": "startups",
+      "comments": 95,
+      "post_id": "1d3d533"
+    },
+    {
+      "title": "i almost gave up on my app, but im glad i didnt. (24yo)",
+      "url": "https://reddit.com/r/Entrepreneur/comments/1dj1fjq/i_almost_gave_up_on_my_app_but_im_glad_i_didnt/",
+      "score": 389,
+      "subreddit": "entrepreneur",
+      "comments": 110,
+      "post_id": "1dj1fjq"
+    },
+    {
+      "title": "How to Generate $3,000 Per Day with Mobile Apps, and Lose Everything in a Flash Thanks to Apple",
+      "url": "https://reddit.com/r/Entrepreneur/comments/1d2p2o2/how_to_generate_3000_per_day_with_mobile_apps_and/",
+      "score": 294,
+      "subreddit": "entrepreneur",
+      "comments": 112,
+      "post_id": "1d2p2o2"
+    },
+    {
+      "title": "[Ultimate List] A list of Marketing Tools That I\u2019ve tested over the years and found helpful to do better marketing with less work. More than 50 Tools To Help you with Marketing, Copywriting &amp; Sales!",
+      "url": "https://reddit.com/r/Entrepreneur/comments/vjmu48/ultimate_list_a_list_of_marketing_tools_that_ive/",
+      "score": 269,
+      "subreddit": "entrepreneur",
+      "comments": 78,
+      "post_id": "vjmu48"
+    },
+    {
+      "title": "Tiktok is launching Annoying Ads + Instagram\u2019s new feature to kill Social Media (Huge Shift In Social Media)",
+      "url": "https://reddit.com/r/Entrepreneur/comments/yc3rqv/tiktok_is_launching_annoying_ads_instagrams_new/",
+      "score": 266,
+      "subreddit": "entrepreneur",
+      "comments": 66,
+      "post_id": "yc3rqv"
+    },
+    {
+      "title": "I got 27k users in 40 days. Strategy to go viral:",
+      "url": "https://reddit.com/r/SaaS/comments/1h2hx9w/i_got_27k_users_in_40_days_strategy_to_go_viral/",
+      "score": 255,
+      "subreddit": "SaaS",
+      "comments": 192,
+      "post_id": "1h2hx9w"
+    },
+    {
+      "title": "I analyzed 847 successful startups and found that 90% of startup advice is backwards. The companies that won violated every rule. Here are the 10 foundation truths nobody tells you. (Part 1/5)",
+      "url": "https://reddit.com/r/SaaS/comments/1ov9w12/i_analyzed_847_successful_startups_and_found_that/",
+      "score": 210,
+      "subreddit": "SaaS",
+      "comments": 105,
+      "post_id": "1ov9w12"
+    }
+  ]
 }

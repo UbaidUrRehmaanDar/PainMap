@@ -1,73 +1,106 @@
+"""
+Noise filter for complaint data.
+Removes stale, low-quality, duplicate, and off-topic complaints.
+"""
 from datetime import datetime, timedelta
+from .schemas import RawComplaint
 
-STALE_DAYS = 180
+STALE_THRESHOLD_DAYS = 180  # 6 months
 MIN_SCORE = 5
 
-def get_val(obj, key, default=None):
-    if isinstance(obj, dict):
-        return obj.get(key, default)
-    try:
-        return getattr(obj, key, default)
-    except AttributeError:
-        return default
-
-def filter_noise(complaints: list, domain: str) -> dict:
-    original = len(complaints)
-    kept = []
-    removed = {"stale": 0, "low_signal": 0, "off_topic": 0, "duplicate": 0}
-    seen_fingerprints = set()
+def filter_noise(complaints: list[RawComplaint], domain: str) -> dict:
+    """
+    Filter out low-quality complaints.
     
+    Removes:
+    - Stale posts (>6 months old, except trends/mock)
+    - Low-score posts (<5 upvotes, except trends/mock)
+    - Duplicate content
+    - Off-topic posts
+    
+    Returns:
+    {
+        "kept": list[RawComplaint],
+        "original_count": int,
+        "kept_count": int,
+        "removed_reasons": dict,
+        "filter_summary": str
+    }
+    """
+    original_count = len(complaints)
+    kept = []
+    removed_reasons = {
+        "stale": 0,
+        "low_signal": 0,
+        "off_topic": 0,
+        "duplicate": 0
+    }
+    
+    seen_content = set()
     domain_words = set(domain.lower().split())
     
     for c in complaints:
-        source = get_val(c, "source")
-        score = get_val(c, "score", 0)
-        content = get_val(c, "content", "")
-        timestamp_raw = get_val(c, "timestamp")
+        # Stale check (skip for trends and mock feed)
+        if c.source not in ["google_trends", "mock_feed"]:
+            age = datetime.now() - c.timestamp.replace(tzinfo=None)
+            if age.days > STALE_THRESHOLD_DAYS:
+                removed_reasons["stale"] += 1
+                continue
         
-        # Parse timestamp safely
-        if isinstance(timestamp_raw, str):
-            try:
-                timestamp = datetime.fromisoformat(timestamp_raw)
-            except ValueError:
-                timestamp = datetime.now()
-        elif isinstance(timestamp_raw, datetime):
-            timestamp = timestamp_raw
-        else:
-            timestamp = datetime.now()
-            
-        # 1. Skip temporal checks for google_trends and mock_feed
-        if source not in ["google_trends", "mock_feed"]:
-            age_days = (datetime.now() - timestamp).days
-            if age_days > STALE_DAYS:
-                removed["stale"] += 1
+        # Low signal check (skip for trends and mock feed)
+        if c.source not in ["google_trends", "mock_feed"]:
+            if c.score < MIN_SCORE:
+                removed_reasons["low_signal"] += 1
                 continue
-                
-            if score < MIN_SCORE:
-                removed["low_signal"] += 1
-                continue
-                
-        # 2. Deduplication fingerprint check
-        fingerprint = content[:100].lower().strip()
-        if fingerprint in seen_fingerprints:
-            removed["duplicate"] += 1
+        
+        # Duplicate check (first 100 chars fingerprint)
+        fingerprint = c.content[:100].lower().strip()
+        if fingerprint in seen_content:
+            removed_reasons["duplicate"] += 1
             continue
-        seen_fingerprints.add(fingerprint)
+        seen_content.add(fingerprint)
         
-        # 3. Off-topic verification (for unstructured feeds)
-        if source not in ["google_trends", "mock_feed", "trustpilot"]:
-            content_words = set(content.lower().split())
-            # Check if there is at least one keyword overlap with search domain
-            if not (domain_words & content_words):
-                removed["off_topic"] += 1
+        # Off-topic check (strict keyword match excluding generic terms)
+        if c.source not in ["google_trends", "mock_feed"]:
+            stop_words = {"app", "software", "tool", "platform", "for", "in", "and", "the", "a", "an", "of", "to", "with"}
+            meaningful_domain_words = {w for w in domain_words if w not in stop_words and len(w) > 2}
+            
+            content_lower = c.content.lower()
+            content_words = set(content_lower.split())
+            
+            # If the domain only had generic words, fall back to basic check
+            check_set = meaningful_domain_words if meaningful_domain_words else domain_words
+            
+            # Count how many meaningful words exist in the post
+            matches = len(check_set & content_words)
+            
+            # Check for substring matches too (e.g. "freelancer" matches "freelancers")
+            if matches == 0:
+                for dw in check_set:
+                    if dw in content_lower:
+                        matches += 1
+                        
+            if matches == 0:
+                removed_reasons["off_topic"] += 1
                 continue
-                
-        kept.append(c)
         
+        kept.append(c)
+    
+    filter_summary = f"Filtered {original_count - len(kept)} posts, kept {len(kept)} signals"
+    
+    print(f"\n📊 Noise Filter Results:")
+    print(f"  Original: {original_count}")
+    print(f"  Kept: {len(kept)}")
+    print(f"  Removed: {original_count - len(kept)}")
+    print(f"    - Stale: {removed_reasons['stale']}")
+    print(f"    - Low signal: {removed_reasons['low_signal']}")
+    print(f"    - Duplicate: {removed_reasons['duplicate']}")
+    print(f"    - Off-topic: {removed_reasons['off_topic']}")
+    
     return {
         "kept": kept,
-        "original_count": original,
+        "original_count": original_count,
         "kept_count": len(kept),
-        "removed_reasons": removed,
-        "filter_summary": f"Filtered {original - len(kept)} posts, kept {len(kept)} signals"
+        "removed_reasons": removed_reasons,
+        "filter_summary": filter_summary
     }

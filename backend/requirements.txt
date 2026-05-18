@@ -6,3 +6,4 @@ pytrends
 httpx
 beautifulsoup4
 pandas
+lxml

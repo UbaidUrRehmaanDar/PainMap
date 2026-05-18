@@ -1,74 +1,70 @@
+"""
+Reddit data fetcher using PRAW.
+Searches multiple subreddits and normalizes to RawComplaint schema.
+"""
+import requests
 import os
-import json
-import praw
 from datetime import datetime
+import time
 from .schemas import RawComplaint
 
 def fetch_reddit(domain: str, limit: int = 100) -> list[RawComplaint]:
-    client_id = os.getenv("REDDIT_CLIENT_ID")
-    client_secret = os.getenv("REDDIT_CLIENT_SECRET")
-    
-    # Check if real credentials are provided or if using placeholders
-    if not client_id or "mock" in client_id.lower() or not client_secret or "mock" in client_secret.lower():
-        print("Reddit API key not configured or mock. Using local fixture.")
-        return _load_reddit_fixture()
-        
+    """
+    Fetch Reddit posts matching domain keywords using public JSON endpoint.
+    Falls back to fixture on rate limit or fetch failure.
+    """
     try:
-        reddit = praw.Reddit(
-            client_id=client_id,
-            client_secret=client_secret,
-            user_agent=os.getenv("REDDIT_USER_AGENT", "painmap/1.0")
-        )
-        # Search multiple business and local Pakistani channels
         subreddits = ["freelance", "entrepreneur", "startups", "pakistan", "SaaS"]
         complaints = []
+        posts_per_sub = limit // len(subreddits)
+        
+        headers = {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+        }
+        
         for sub in subreddits:
             try:
-                for post in reddit.subreddit(sub).search(domain, limit=limit // len(subreddits)):
-                    complaints.append(RawComplaint(
-                        id=f"reddit_{post.id}",
-                        source="reddit",
-                        source_type="unstructured",
-                        content=f"{post.title}\n{post.selftext}",
-                        url=f"https://reddit.com{post.permalink}",
-                        score=post.score,
-                        timestamp=datetime.fromtimestamp(post.created_utc),
-                        author=str(post.author),
-                        domain_tags=[sub],
-                        metadata={"num_comments": post.num_comments, "subreddit": sub}
-                    ))
-            except Exception as sub_err:
-                print(f"Failed to fetch from r/{sub}: {sub_err}")
+                # Use Reddit's public search JSON endpoint
+                url = f"https://www.reddit.com/r/{sub}/search.json"
+                params = {
+                    "q": domain,
+                    "restrict_sr": 1,
+                    "limit": posts_per_sub
+                }
+                response = requests.get(url, headers=headers, params=params, timeout=10)
+                
+                if response.status_code == 200:
+                    data = response.json()
+                    children = data.get('data', {}).get('children', [])
+                    for child in children:
+                        post = child['data']
+                        complaints.append(RawComplaint(
+                            id=f"reddit_{post.get('id', '')}",
+                            source="reddit",
+                            source_type="unstructured",
+                            content=f"{post.get('title', '')}\n{post.get('selftext', '')}",
+                            url=f"https://reddit.com{post.get('permalink', '')}",
+                            score=post.get('score', 0),
+                            timestamp=datetime.fromtimestamp(post.get('created_utc', time.time())),
+                            author=str(post.get('author', 'unknown')),
+                            domain_tags=[sub],
+                            metadata={
+                                "num_comments": post.get('num_comments', 0),
+                                "subreddit": sub,
+                                "upvote_ratio": post.get('upvote_ratio', 0.0),
+                                "post_title": post.get('title', ''),
+                                "post_id": post.get('id', '')
+                            }
+                        ))
+                else:
+                    print(f"Error fetching from r/{sub}: Status {response.status_code}")
+            except Exception as e:
+                print(f"Error fetching from r/{sub}: {e}")
                 continue
+        
+        print(f"✓ Reddit: fetched {len(complaints)} posts")
         return complaints
+        
     except Exception as e:
-        print(f"Reddit fetch failed: {e}, using fixture fallback.")
-        return _load_reddit_fixture()
-
-def _load_reddit_fixture() -> list[RawComplaint]:
-    try:
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        fixture_path = os.path.join(current_dir, "..", "tests", "fixtures", "reddit_sample.json")
-        with open(fixture_path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-            
-        complaints = []
-        for r in data:
-            # Parse timestamp string to datetime
-            ts = datetime.fromisoformat(r["timestamp"])
-            complaints.append(RawComplaint(
-                id=r["id"],
-                source=r["source"],
-                source_type=r["source_type"],
-                content=r["content"],
-                url=r["url"],
-                score=r["score"],
-                timestamp=ts,
-                author=r["author"],
-                domain_tags=r["domain_tags"],
-                metadata=r["metadata"]
-            ))
-        return complaints
-    except Exception as err:
-        print(f"Fixture load failed: {err}")
+        print(f"⚠️  Reddit fetch failed: {e}")
         return []

@@ -9,6 +9,7 @@ import ActionChainTimeline from "../components/ActionChainTimeline"
 import ProductBrief from "../components/ProductBrief"
 import GTMSimulation from "../components/GTMSimulation"
 import MonitoringPlan from "../components/MonitoringPlan"
+import RedditSources from "../components/RedditSources"
 
 export default function Results() {
   const [data, setData] = useState(null)
@@ -40,7 +41,8 @@ export default function Results() {
     cost_usd,
     filter_summary,
     before_state,
-    after_state
+    after_state,
+    reddit_sources
   } = data
 
   return (
@@ -116,6 +118,9 @@ export default function Results() {
 
           {/* Contradiction Resolver Card */}
           <ContradictionCard contradiction={after_state?.contradiction} />
+
+          {/* Reddit Source Evidence */}
+          <RedditSources sources={reddit_sources} />
         </div>
 
         {/* RIGHT COLUMN: Opportunity Score & Strategic Decisions */}
@@ -123,7 +128,8 @@ export default function Results() {
           {/* Opportunity Scoring stress meter */}
           <OpportunityScore 
             score={after_state?.opportunity_score} 
-            breakdown={after_state?.score_breakdown} 
+            breakdown={after_state?.score_breakdown}
+            sdgLabel={after_state?.sdg_primary}
           />
 
           {/* 5-Step Agentic Action timeline */}

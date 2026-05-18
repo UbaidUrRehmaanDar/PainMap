@@ -1,39 +1,44 @@
-import os
+"""
+Trustpilot/G2 review fetcher.
+Uses fixture-first approach for demo stability.
+"""
 import json
+from pathlib import Path
 from datetime import datetime
 from .schemas import RawComplaint
 
 def fetch_competitor_reviews(domain: str) -> list[RawComplaint]:
-    # Lead with local fixture for high stability and fast response
+    """
+    Fetch competitor reviews from Trustpilot.
+    Fixture-first approach for demo reliability.
+    """
     try:
-        return _load_trustpilot_fixture()
+        return _load_fixture()
     except Exception as e:
-        print(f"Trustpilot load failed: {e}. Returning empty list.")
+        print(f"⚠️  Trustpilot fixture load failed: {e}")
         return []
 
-def _load_trustpilot_fixture() -> list[RawComplaint]:
+
+def _load_fixture() -> list[RawComplaint]:
+    """Load fixture data (primary mode)."""
+    fixture_path = Path(__file__).parent.parent / "tests" / "fixtures" / "trustpilot_sample.json"
+    
     try:
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        fixture_path = os.path.join(current_dir, "..", "tests", "fixtures", "trustpilot_sample.json")
-        with open(fixture_path, "r", encoding="utf-8") as f:
+        with open(fixture_path) as f:
             data = json.load(f)
-            
+        
         complaints = []
-        for r in data:
-            ts = datetime.fromisoformat(r["timestamp"])
-            complaints.append(RawComplaint(
-                id=r["id"],
-                source=r["source"],
-                source_type=r["source_type"],
-                content=r["content"],
-                url=r["url"],
-                score=r["score"],
-                timestamp=ts,
-                author=r["author"],
-                domain_tags=r["domain_tags"],
-                metadata=r["metadata"]
-            ))
+        for item in data:
+            # Convert timestamp string back to datetime
+            if isinstance(item.get('timestamp'), str):
+                item['timestamp'] = datetime.fromisoformat(item['timestamp'])
+            complaints.append(RawComplaint(**item))
+        
+        print(f"✓ Trustpilot: loaded {len(complaints)} reviews from fixture")
         return complaints
-    except Exception as err:
-        print(f"Trustpilot fixture load failed: {err}")
+    except FileNotFoundError:
+        print(f"⚠️  Trustpilot fixture not found, returning empty")
+        return []
+    except Exception as e:
+        print(f"⚠️  Trustpilot fixture parse error: {e}")
         return []

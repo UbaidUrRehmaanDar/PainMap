@@ -13,7 +13,7 @@ export default function GTMSimulation({ gtm }) {
       <div className="gtm-grid">
         {/* Metric Reach */}
         <div className="gtm-metric-card border-green">
-          <span className="gtm-metric-num text-glow-green">{(projected_reach || 12000).toLocaleString()}</span>
+          <span className="gtm-metric-num text-glow-green">{(projected_reach || 0).toLocaleString()}</span>
           <span className="gtm-metric-lbl font-accent uppercase">Projected Organic Reach</span>
           <p className="gtm-metric-desc text-grayed">
             Simulated initial impression volume if shared organically on local professional subreddits (r/pakistan, r/freelance) and HN.
@@ -22,7 +22,7 @@ export default function GTMSimulation({ gtm }) {
 
         {/* Metric Signups */}
         <div className="gtm-metric-card border-purple">
-          <span className="gtm-metric-num text-glow-purple">{(estimated_signups || 340).toLocaleString()}</span>
+          <span className="gtm-metric-num text-glow-purple">{(estimated_signups || 0).toLocaleString()}</span>
           <span className="gtm-metric-lbl font-accent uppercase">Estimated MVP Sign-ups</span>
           <p className="gtm-metric-desc text-grayed">
             Estimated initial beta-waitlist leads based on a validated conversion rate of 2.8% from total organic reach.

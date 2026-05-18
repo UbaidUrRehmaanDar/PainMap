@@ -1,7 +1,7 @@
 import React from "react"
 
 export default function BeforeAfterComparison({ before, after }) {
-  const sources = before?.sources_fetched || ["reddit", "hackernews", "trustpilot", "google_trends", "mock_feed"]
+  const sources = before?.sources_fetched || []
   
   return (
     <div className="before-after-section animate-slide-up">
@@ -15,7 +15,7 @@ export default function BeforeAfterComparison({ before, after }) {
           
           <div className="state-metric-row">
             <div className="state-metric">
-              <span className="metric-num">{before?.raw_complaint_count || 170}</span>
+              <span className="metric-num">{before?.raw_complaint_count || 0}</span>
               <span className="metric-lbl">Raw Ingested Inputs</span>
             </div>
             <div className="state-metric">
@@ -25,11 +25,11 @@ export default function BeforeAfterComparison({ before, after }) {
           </div>
           
           <ul className="state-list text-grayed">
-            <li>❌ 148+ duplicate or spam posts</li>
-            <li>❌ High volume of out-of-context global feedback</li>
-            <li>❌ Direct contradictions between global ratings & local complaints</li>
+            <li>❌ {Math.max(0, (before?.raw_complaint_count || 0) - (after?.kept_complaint_count || 0))} duplicate or off-topic posts to manually sift through</li>
+            <li>❌ High volume of unstructured global feedback</li>
+            <li>❌ Hidden contradictions and unverified claims</li>
             <li>❌ No structured market pain categories</li>
-            <li>❌ Standard search requires ~4 hours of manual research</li>
+            <li>❌ Manual research would take hours to cluster this data</li>
           </ul>
         </div>
         
@@ -45,21 +45,21 @@ export default function BeforeAfterComparison({ before, after }) {
           
           <div className="state-metric-row">
             <div className="state-metric text-glow-green">
-              <span className="metric-num">{after?.kept_complaint_count || 22}</span>
+              <span className="metric-num">{after?.kept_complaint_count || 0}</span>
               <span className="metric-lbl">Curated Signals Kept</span>
             </div>
             <div className="state-metric text-glow-purple">
-              <span className="metric-num">{after?.pain_themes?.length || 3}</span>
+              <span className="metric-num">{after?.pain_themes?.length || 0}</span>
               <span className="metric-lbl">Clustered Pain Themes</span>
             </div>
           </div>
           
           <ul className="state-list text-success">
-            <li>✅ Stale (older than 6 months) and off-topic items purged</li>
-            <li>✅ Local market credibility weighted automatically</li>
-            <li>✅ Geographic context mismatches resolved logically</li>
-            <li>✅ Opportunity rated under TAM & SDG compliance</li>
-            <li>✅ Complete product brief generated in &lt; 25 seconds</li>
+            <li>✅ Irrelevant, stale, and duplicate items purged</li>
+            <li>✅ Credibility weighted automatically</li>
+            <li>✅ Geographic context mismatches resolved</li>
+            <li>✅ Opportunity objectively rated under TAM & SDG compliance</li>
+            <li>✅ Complete product brief generated instantly</li>
           </ul>
         </div>
       </div>

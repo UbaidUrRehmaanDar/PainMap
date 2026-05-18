@@ -35,14 +35,14 @@ export default function MonitoringPlan({ plan }) {
             </div>
             <div className="schedule-item">
               <span className="schedule-lbl font-accent">Next Auto-Scan Date</span>
-              <span className="schedule-val text-glow-green">{revalidation_date || "2026-06-18"}</span>
+              <span className="schedule-val text-glow-green">{revalidation_date || "N/A"}</span>
             </div>
           </div>
 
           <div className="schedule-row">
             <div className="schedule-item">
               <span className="schedule-lbl font-accent">Traced Telemetry Cost</span>
-              <span className="schedule-val text-glow-blue">${monthly_cost_usd || "0.09"}/month</span>
+              <span className="schedule-val text-glow-blue">${monthly_cost_usd || "0.00"}/month</span>
             </div>
             <div className="schedule-item">
               <span className="schedule-lbl font-accent">Watchdog State</span>

@@ -2,7 +2,7 @@ import React, { useState } from "react"
 
 export default function PainThemeCard({ theme }) {
   const [showQuotes, setShowQuotes] = useState(false)
-  const severityClass = theme.severity?.toLowerCase() || "medium"
+  const severityClass = theme.severity?.toLowerCase() || ""
   
   const getSeverityBadgeColor = (sev) => {
     switch (sev) {
@@ -56,12 +56,61 @@ export default function PainThemeCard({ theme }) {
           
           {showQuotes && (
             <div className="quotes-list animate-slide-down">
-              {theme.sample_complaints.map((quote, idx) => (
-                <div key={idx} className="quote-item">
-                  <span className="quote-mark">“</span>
-                  <p className="quote-text">{quote}</p>
-                </div>
-              ))}
+              {theme.sample_complaints.map((quote, idx) => {
+                const text = typeof quote === "string" ? quote : (quote?.text || "")
+                const url = typeof quote === "object" ? quote?.url : ""
+                const source = typeof quote === "object" ? quote?.source : ""
+                const subreddit = typeof quote === "object" ? quote?.subreddit : ""
+                const score = typeof quote === "object" ? quote?.score : 0
+                const author = typeof quote === "object" ? quote?.author : ""
+
+                const getQuoteSourceIcon = (src) => {
+                  switch (src?.toLowerCase()) {
+                    case "reddit": return "🤖"
+                    case "hackernews": return "⚡"
+                    case "trustpilot": return "⭐️"
+                    case "google_trends": return "📈"
+                    default: return "📱"
+                  }
+                }
+
+                return (
+                  <div key={idx} className="quote-item">
+                    <span className="quote-mark">“</span>
+                    <div className="quote-body">
+                      <p className="quote-text">{text}</p>
+                      
+                      {(url || source || author) && (
+                        <div className="quote-reference font-accent">
+                          <span className="quote-source-tag">
+                            {getQuoteSourceIcon(source)} {source}
+                            {subreddit && ` (r/${subreddit})`}
+                          </span>
+                          
+                          {author && author !== "unknown" && (
+                            <span className="quote-author-tag">by u/{author}</span>
+                          )}
+
+                          {score > 0 && (
+                            <span className="quote-score-tag">▲ {score}</span>
+                          )}
+
+                          {url && (
+                            <a 
+                              href={url} 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              className="quote-url-link"
+                            >
+                              view source thread ↗
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )
+              })}
             </div>
           )}
         </div>

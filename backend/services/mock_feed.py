@@ -1,6 +1,10 @@
+"""
+Mock real-time complaint feed generator.
+Provides domain-matched complaint templates for demo stability.
+"""
 import random
+from datetime import datetime
 from .schemas import RawComplaint
-from datetime import datetime, timedelta
 
 COMPLAINT_TEMPLATES = {
     "fintech": [
@@ -9,89 +13,122 @@ COMPLAINT_TEMPLATES = {
         "No proper escrow service for Pakistani freelancers",
         "My client can't pay me directly — has to go through Payoneer first",
         "USD earnings get converted at terrible rates by local banks",
-        "Cannot open a Stripe account in Pakistan, have to use expensive UK/US LLC routes",
-        "FBR withholding taxes on freelance remittance is super confusing to declare"
+        "Payment processing takes 5-7 business days minimum",
+        "No integration with local Pakistani banks like HBL or Meezan",
+        "Transaction fees eat up 15% of my freelance income",
+        "Can't accept payments in PKR from international clients",
+        "Stripe doesn't support Pakistani accounts",
     ],
     "edtech": [
-        "Course platforms don't support local payment methods like Easypaisa or JazzCash",
-        "Video quality drops to 144p on rural Pakistani internet speeds",
-        "No Urdu-medium technical courses exist for vocational students",
+        "Course platforms don't support local payment methods",
+        "Video quality drops to 144p on Pakistani internet speeds",
+        "No Urdu-medium technical courses exist for rural students",
         "Certificate programs cost $300+ which is 3 months salary here",
-        "No hands-on mentorship in local coding bootcamps",
-        "University curricula are completely outdated compared to live market demand"
+        "Most online courses assume high-speed internet access",
+        "No offline mode for downloading course materials",
+        "Course content not relevant to Pakistani job market",
+        "Time zones make live sessions impossible to attend",
+        "No local language support for technical subjects",
+        "Certificates not recognized by Pakistani employers",
     ],
     "logistics": [
-        "Last-mile delivery in Lahore still takes 5–7 days for local e-commerce stores",
-        "No real-time tracking available for local small courier services",
-        "Returns process is completely manual and takes weeks to settle cash",
-        "Rural areas get zero coverage from major premium logistics providers",
-        "COD (Cash on Delivery) reconciliation takes weeks, locking up merchant cash flow",
-        "High fuel prices make dispatching individual packages extremely unprofitable"
+        "Last-mile delivery in Lahore still takes 5–7 days",
+        "No real-time tracking available for local courier services",
+        "Returns process is completely manual and takes weeks",
+        "Rural areas get zero coverage from major logistics providers",
+        "COD (Cash on Delivery) not supported by most platforms",
+        "Delivery charges are higher than product cost for small items",
+        "No same-day delivery option in tier-2 cities",
+        "Package tracking stops updating after leaving main city",
+        "Customer service only available in Urdu, no English support",
+        "Lost packages have no insurance or refund policy",
     ],
     "saas": [
-        "USD pricing is unaffordable for Pakistani startups and SMEs",
-        "No local support team — 12-hour timezone difference kills operational productivity",
-        "GDPR-compliant tools often block Pakistani IP addresses randomly",
-        "Most SaaS tools don't have an Urdu interface option for non-tech employees",
-        "Unable to pay for monthly SaaS because credit cards fail international transaction blocks"
+        "USD pricing is unaffordable for Pakistani startups",
+        "No local support team — 12-hour timezone difference kills productivity",
+        "GDPR-compliant tools often block Pakistani IP addresses",
+        "Most SaaS tools don't have an Urdu interface option",
+        "Credit card required but most Pakistanis don't have international cards",
+        "Free tiers too limited for small business needs",
+        "No integration with local tools we actually use",
+        "Documentation assumes Western business practices",
+        "Customer support tickets take 48+ hours to respond",
+        "Mobile apps don't work well on low-end Android devices",
     ],
     "freelance": [
-        "Upwork's ID verification doesn't accept Pakistani Smart NIC cards in some cases",
-        "Fiverr gigs get fewer impressions for Pakistani sellers recently",
-        "Payment withdrawal fees eat 15% of our overall earnings",
-        "No way to build a local portfolio — domestic clients don't trust local platforms",
-        "Frequent internet shutdowns destroy client trust and deadline reliability"
+        "Upwork's ID verification doesn't accept Pakistani NIC cards",
+        "Fiverr gigs get fewer impressions for Pakistani sellers",
+        "Payment withdrawal fees eat 15% of earnings",
+        "No way to build a local portfolio — clients don't trust local reviews",
+        "Profile gets flagged for using VPN to access platform",
+        "Dispute resolution always favors international clients",
+        "Can't receive payments under $100 due to withdrawal limits",
+        "Platform takes 20% commission on top of payment processing fees",
+        "No protection against clients who disappear after delivery",
+        "Rating system biased against non-native English speakers",
+    ],
+    "healthcare": [
+        "Telemedicine apps don't support Urdu consultations",
+        "No integration with local pharmacies for prescription delivery",
+        "Health records not compatible with Pakistani hospital systems",
+        "Insurance claims process completely manual and paper-based",
+        "No affordable health monitoring devices available locally",
+        "Doctor availability limited to major cities only",
+        "Prescription costs not covered by any digital health platform",
+        "No emergency response integration with local ambulance services",
+    ],
+    "ecommerce": [
+        "No COD option for online purchases",
+        "Return policy requires shipping back at customer expense",
+        "Product descriptions in English only, no Urdu",
+        "Sizes don't match Pakistani body measurements",
+        "Delivery takes 2-3 weeks from international sellers",
+        "Customs charges not disclosed upfront",
+        "No local customer service number to call",
+        "Payment gateway rejects Pakistani debit cards",
     ],
 }
 
 def get_mock_complaints(domain: str, count: int = 20) -> list[RawComplaint]:
+    """
+    Generate mock complaints matching the domain.
+    Returns realistic complaint templates for demo purposes.
+    """
     domain_lower = domain.lower()
-    selected_category = "saas"  # Default fallback
     
-    # Simple semantic mapping
-    category_keywords = {
-        "fintech": ["invoice", "pay", "bank", "remit", "cash", "money", "fintech", "hbl", "pkr"],
-        "edtech": ["learn", "teach", "school", "course", "edtech", "university", "education", "student"],
-        "logistics": ["delivery", "courier", "logistic", "ship", "tracking", "cod", "route"],
-        "freelance": ["freelance", "upwork", "fiverr", "client", "gig", "contractor"]
-    }
-    
-    found_match = False
-    for category, keywords in category_keywords.items():
-        if any(kw in domain_lower for kw in keywords):
+    # Match domain to category
+    selected_category = "saas"  # default
+    for category in COMPLAINT_TEMPLATES:
+        if category in domain_lower or any(word in domain_lower for word in category.split()):
             selected_category = category
-            found_match = True
             break
-            
-    if not found_match:
-        for category in COMPLAINT_TEMPLATES:
-            if category in domain_lower:
-                selected_category = category
-                break
-                
-    templates = COMPLAINT_TEMPLATES[selected_category]
-    all_templates = templates + COMPLAINT_TEMPLATES["freelance"]  # Mix freelance challenges into everything
     
-    # Cap selection count
-    sample_count = min(count, len(all_templates))
-    selected = random.sample(all_templates, sample_count)
+    # Get templates for selected category + freelance (common pain)
+    templates = COMPLAINT_TEMPLATES[selected_category].copy()
+    if selected_category != "freelance":
+        templates.extend(COMPLAINT_TEMPLATES["freelance"][:5])
+    
+    # Sample random complaints
+    selected = random.sample(templates, min(count, len(templates)))
     
     complaints = []
-    base_time = datetime.now()
-    
-    for i, t in enumerate(selected):
-        # Stagger the timestamps over the last few days
-        ts = base_time - timedelta(hours=random.randint(1, 72))
+    for i, template in enumerate(selected):
         complaints.append(RawComplaint(
-            id=f"mock_feed_{selected_category}_{i}",
+            id=f"mock_{i}_{random.randint(1000, 9999)}",
             source="mock_feed",
             source_type="realtime",
-            content=f"{t} (Context: {domain})",
+            content=f"{template} — related to {domain}",
             url="https://painmap.app/feed/live",
-            score=random.randint(5, 75),
-            timestamp=ts,
-            author=f"user_{random.randint(100, 999)}",
+            score=random.randint(5, 50),
+            timestamp=datetime.now(),
+            author="live_feed",
             domain_tags=["mock", selected_category],
-            metadata={"category": selected_category, "index": i}
+            metadata={
+                "category": selected_category,
+                "template_index": i,
+                "simulated": True
+            }
         ))
+    
+    print(f"✓ Mock Feed: generated {len(complaints)} complaints for category '{selected_category}'")
     return complaints

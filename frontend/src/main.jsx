@@ -3,16 +3,10 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
-// Register the PWA Service Worker for offline operations and shell caching
+// Unregister any stale service workers that could interfere with Vite HMR
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js")
-      .then((registration) => {
-        console.log("PWA Service Worker registered with scope:", registration.scope);
-      })
-      .catch((error) => {
-        console.error("PWA Service Worker registration failed:", error);
-      });
+  navigator.serviceWorker.getRegistrations().then((registrations) => {
+    registrations.forEach((r) => r.unregister());
   });
 }
 
