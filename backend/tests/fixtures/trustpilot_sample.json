@@ -1,0 +1,62 @@
+[
+  {
+    "id": "tp_review_1",
+    "source": "trustpilot",
+    "source_type": "semi_structured",
+    "content": "QuickBooks is absolutely the best invoicing software for our business. It integrates perfectly with our Chase bank account, handles US taxes automatically, and makes invoicing clients a breeze. Rated 5/5 stars.",
+    "url": "https://trustpilot.com/reviews/quickbooks_good",
+    "score": 5,
+    "timestamp": "2026-05-15T09:00:00",
+    "author": "john_doe_us",
+    "domain_tags": ["accounting", "global"],
+    "metadata": {"rating": 5, "company": "QuickBooks"}
+  },
+  {
+    "id": "tp_review_2",
+    "source": "trustpilot",
+    "source_type": "semi_structured",
+    "content": "Wave accounting is free and easy to use. Simple invoice templates, automatic payment links, and great reporting features. Very happy with it for my US freelancing.",
+    "url": "https://trustpilot.com/reviews/wave_good",
+    "score": 4,
+    "timestamp": "2026-05-14T10:30:00",
+    "author": "sarah_smith_ca",
+    "domain_tags": ["accounting", "global"],
+    "metadata": {"rating": 4, "company": "Wave"}
+  },
+  {
+    "id": "tp_review_3",
+    "source": "trustpilot",
+    "source_type": "semi_structured",
+    "content": "FreshBooks saves me so much time. Creating professional invoices, tracking my hours, and generating expense reports is seamless. Perfect fit for UK startups.",
+    "url": "https://trustpilot.com/reviews/freshbooks_good",
+    "score": 5,
+    "timestamp": "2026-05-16T11:15:00",
+    "author": "mark_taylor_uk",
+    "domain_tags": ["accounting", "global"],
+    "metadata": {"rating": 5, "company": "FreshBooks"}
+  },
+  {
+    "id": "tp_review_4",
+    "source": "trustpilot",
+    "source_type": "semi_structured",
+    "content": "Coursera offers outstanding online education. High quality videos, interactive quizzes, and certification programs from top tier universities. Great learning platform.",
+    "url": "https://trustpilot.com/reviews/coursera_good",
+    "score": 5,
+    "timestamp": "2026-05-12T14:40:00",
+    "author": "education_lover",
+    "domain_tags": ["education", "global"],
+    "metadata": {"rating": 5, "company": "Coursera"}
+  },
+  {
+    "id": "tp_review_5",
+    "source": "trustpilot",
+    "source_type": "semi_structured",
+    "content": "DHL Express is incredibly fast and reliable. My package got shipped from London to New York in less than 24 hours. Expensive but worth every penny.",
+    "url": "https://trustpilot.com/reviews/dhl_good",
+    "score": 5,
+    "timestamp": "2026-05-13T16:20:00",
+    "author": "global_shipper",
+    "domain_tags": ["logistics", "global"],
+    "metadata": {"rating": 5, "company": "DHL"}
+  }
+]

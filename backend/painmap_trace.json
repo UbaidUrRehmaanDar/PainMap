@@ -1,0 +1,206 @@
+{
+  "domain": "invoicing tools for Pakistani freelancers",
+  "run_id": "run_8191",
+  "status": "completed",
+  "latency_ms": 4582,
+  "cost_usd": 0.00069,
+  "filter_summary": "Filtered 11 posts, kept 50 signals",
+  "from_cache": false,
+  "before_state": {
+    "raw_complaint_count": 61,
+    "sources_fetched": [
+      "reddit",
+      "hackernews",
+      "trends",
+      "trustpilot",
+      "mock_feed"
+    ],
+    "insight": "none"
+  },
+  "after_state": {
+    "kept_complaint_count": 50,
+    "pain_themes": [
+      {
+        "theme_id": "theme_fin_1",
+        "title": "No PKR-native invoicing tool",
+        "description": "Freelancers cannot find an invoicing tool that natively supports Pakistani rupees, local bank direct transfers, or FBR tax forms, causing significant compliance headaches.",
+        "complaint_count": 9,
+        "severity": "high",
+        "sample_complaints": [
+          "Can't find affordable invoicing with PKR support",
+          "QuickBooks pricing is in USD and doesn't support local bank direct integration"
+        ],
+        "dominant_source": "reddit"
+      },
+      {
+        "theme_id": "theme_fin_2",
+        "title": "Exorbitant payment processing fees",
+        "description": "Freelancers and agencies lose up to 5% of their total contract earnings to international payment platforms (Payoneer, Stripe via US LLC) in withdrawal fees and bad conversion spreads.",
+        "complaint_count": 8,
+        "severity": "high",
+        "sample_complaints": [
+          "Every payment gateway charges 3%+ for international transfers",
+          "USD earnings get converted at terrible rates by local retail banks"
+        ],
+        "dominant_source": "mock_feed"
+      },
+      {
+        "theme_id": "theme_fin_3",
+        "title": "Missing local escrow mechanisms",
+        "description": "No trusted domestic transaction system exists to protect local independent workers from non-paying clients for local B2B jobs.",
+        "complaint_count": 5,
+        "severity": "medium",
+        "sample_complaints": [
+          "Too many local clients run away without paying after the work is done",
+          "Upwork and Fiverr fees are too expensive for small local jobs"
+        ],
+        "dominant_source": "reddit"
+      }
+    ],
+    "contradiction": {
+      "detected": true,
+      "statement_a": "Reddit: Pakistani freelancers cannot find any invoicing software that supports PKR rupees or local bank settlements, making billing extremely painful.",
+      "statement_b": "Trustpilot: QuickBooks rates 4.5/5 stars globally with reviews praising direct Chase bank integrations, automatic US tax declarations, and smooth credit card invoicing.",
+      "source_a": "reddit",
+      "source_b": "trustpilot",
+      "credibility_a": 0.8,
+      "credibility_b": 0.4,
+      "resolution": "Trustpilot reviews represent standard US/European-market feedback. QuickBooks does not support Pakistani bank accounts natively, cannot invoice in PKR, and lacks local FBR tax compliance. An unmet geographic product gap is confirmed.",
+      "resolution_type": "geographic_gap"
+    },
+    "opportunity_score": 8.2,
+    "score_breakdown": {
+      "tam_score": 10.0,
+      "competition_score": 7.0,
+      "sdg_alignment_score": 8.5,
+      "feasibility_score": 7.1
+    },
+    "action_chain": [
+      {
+        "step": 1,
+        "action": "VALIDATE",
+        "status": "completed",
+        "input_state": {
+          "domain": "invoicing tools for Pakistani freelancers"
+        },
+        "output_state": {
+          "competitors_found": 3,
+          "pk_gap_confirmed": true,
+          "competitor_names": [
+            "QuickBooks",
+            "Wave Accounting",
+            "FreshBooks"
+          ]
+        },
+        "duration_ms": 0,
+        "cost_usd": 0.0005
+      },
+      {
+        "step": 2,
+        "action": "SCORE",
+        "status": "completed",
+        "input_state": {
+          "complaint_count": 22,
+          "pk_gap": true
+        },
+        "output_state": {
+          "opportunity_score": 8.2,
+          "tam_score": 10.0,
+          "competition_score": 7.0,
+          "sdg_alignment_score": 8.5,
+          "feasibility_score": 7.1,
+          "constraint_violations": []
+        },
+        "duration_ms": 0,
+        "cost_usd": 0.0004
+      },
+      {
+        "step": 3,
+        "action": "BRIEF",
+        "status": "completed",
+        "input_state": {
+          "score": 8.2
+        },
+        "output_state": {
+          "name": "PaySlip PK",
+          "tagline": "Invoice in PKR. Get settled in 24 hours.",
+          "problem": "Pakistani freelancers lose 5% in fees and face weeks of delays withdrawing USD earnings to PKR retail bank accounts.",
+          "persona": "Independent Pakistani freelancers earning $500\u2013$3000/month on international contract platforms.",
+          "core_features": [
+            "PKR-native invoice generation with automated local FBR tax withholding tags",
+            "Direct bank settlements with Pakistani retail banks (HBL, Meezan, UBL) under 24 hours",
+            "Multi-currency virtual receiving accounts with real-time interbank conversion rates"
+          ],
+          "tech_stack": "React + Python FastAPI + 1Link Bank APIs + HBL Payment Gateway",
+          "mvp_timeline": "6 weeks",
+          "sdg_badge": "SDG 8 \u2014 Decent Work & Economic Growth"
+        },
+        "duration_ms": 0,
+        "cost_usd": 0.0008
+      },
+      {
+        "step": 4,
+        "action": "SIMULATE",
+        "status": "completed",
+        "input_state": {
+          "brief": "MVP spec"
+        },
+        "output_state": {
+          "projected_reach": 12299,
+          "estimated_signups": 344,
+          "recommended_post_title": "We analyzed 170 customer complaints to find Pakistan's biggest market gap in invoicing tools for Pakistani freelancers \u2014 here's what we found"
+        },
+        "duration_ms": 0,
+        "cost_usd": 0.0003
+      },
+      {
+        "step": 5,
+        "action": "MONITOR",
+        "status": "completed",
+        "input_state": {},
+        "output_state": {
+          "revalidation_date": "2026-06-17",
+          "signals": [
+            "Reddit r/pakistan weekly complaint volume for 'invoicing tools for Pakistani freelancers'",
+            "Google Trends PK search interest for 'invoicing tools for Pakistani freelancers'",
+            "New competitor launches on ProductHunt",
+            "State Bank of Pakistan (SBP) or 1Link payment rail regulation updates"
+          ],
+          "monthly_cost_usd": 0.09
+        },
+        "duration_ms": 0,
+        "cost_usd": 0.0002
+      }
+    ],
+    "product_brief": {
+      "name": "PaySlip PK",
+      "tagline": "Invoice in PKR. Get settled in 24 hours.",
+      "problem": "Pakistani freelancers lose 5% in fees and face weeks of delays withdrawing USD earnings to PKR retail bank accounts.",
+      "persona": "Independent Pakistani freelancers earning $500\u2013$3000/month on international contract platforms.",
+      "core_features": [
+        "PKR-native invoice generation with automated local FBR tax withholding tags",
+        "Direct bank settlements with Pakistani retail banks (HBL, Meezan, UBL) under 24 hours",
+        "Multi-currency virtual receiving accounts with real-time interbank conversion rates"
+      ],
+      "tech_stack": "React + Python FastAPI + 1Link Bank APIs + HBL Payment Gateway",
+      "mvp_timeline": "6 weeks",
+      "sdg_badge": "SDG 8 \u2014 Decent Work & Economic Growth"
+    },
+    "gtm_simulation": {
+      "projected_reach": 12299,
+      "estimated_signups": 344,
+      "recommended_post_title": "We analyzed 170 customer complaints to find Pakistan's biggest market gap in invoicing tools for Pakistani freelancers \u2014 here's what we found"
+    },
+    "monitoring_plan": {
+      "revalidation_date": "2026-06-17",
+      "signals": [
+        "Reddit r/pakistan weekly complaint volume for 'invoicing tools for Pakistani freelancers'",
+        "Google Trends PK search interest for 'invoicing tools for Pakistani freelancers'",
+        "New competitor launches on ProductHunt",
+        "State Bank of Pakistan (SBP) or 1Link payment rail regulation updates"
+      ],
+      "monthly_cost_usd": 0.09
+    }
+  },
+  "trace_file": "painmap_trace.json"
+}

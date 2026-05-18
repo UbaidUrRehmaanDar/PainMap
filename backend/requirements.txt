@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+praw
+google-generativeai
+pytrends
+httpx
+beautifulsoup4
+pandas

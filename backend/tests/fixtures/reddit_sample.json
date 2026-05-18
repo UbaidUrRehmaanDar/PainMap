@@ -1,0 +1,98 @@
+[
+  {
+    "id": "reddit_post_1",
+    "source": "reddit",
+    "source_type": "unstructured",
+    "content": "Is there any decent invoicing tool that supports PKR and local bank direct deposits? I am so sick of QuickBooks charging in USD and not supporting direct transfers to Meezan or HBL. The exchange rates are ridiculous.",
+    "url": "https://reddit.com/r/pakistan/comments/invoice_pkr",
+    "score": 45,
+    "timestamp": "2026-05-10T12:00:00",
+    "author": "pak_freelancer99",
+    "domain_tags": ["pakistan", "freelance"],
+    "metadata": {"num_comments": 18, "subreddit": "pakistan"}
+  },
+  {
+    "id": "reddit_post_2",
+    "source": "reddit",
+    "source_type": "unstructured",
+    "content": "Why is it so hard to get paid as a freelancer in Pakistan? Payoneer fees are eating up 3% to 5% of my contract earnings, and client direct bank transfers take forever or get blocked by local bank compliance.",
+    "url": "https://reddit.com/r/freelance/comments/get_paid_pk",
+    "score": 68,
+    "timestamp": "2026-05-12T08:30:00",
+    "author": "dev_ali",
+    "domain_tags": ["freelance"],
+    "metadata": {"num_comments": 34, "subreddit": "freelance"}
+  },
+  {
+    "id": "reddit_post_3",
+    "source": "reddit",
+    "source_type": "unstructured",
+    "content": "Looking for invoicing software for my Pakistani agency. We need local tax rules (FBR, sales tax on services depending on province like PRA, SRB) pre-configured. Standard US tools like Wave or FreshBooks have zero support for PK tax forms.",
+    "url": "https://reddit.com/r/SaaS/comments/agency_billing_pk",
+    "score": 25,
+    "timestamp": "2026-05-14T15:45:00",
+    "author": "agency_boss_lhr",
+    "domain_tags": ["SaaS", "freelance"],
+    "metadata": {"num_comments": 12, "subreddit": "SaaS"}
+  },
+  {
+    "id": "reddit_post_4",
+    "source": "reddit",
+    "source_type": "unstructured",
+    "content": "QuickBooks alternative for Pakistani SMEs? We need Urdu interface options for our inventory managers in rural areas. They struggle with English-only accounting systems.",
+    "url": "https://reddit.com/r/entrepreneur/comments/sme_urdu_accounting",
+    "score": 19,
+    "timestamp": "2026-05-15T11:20:00",
+    "author": "karachi_shopkeeper",
+    "domain_tags": ["entrepreneur"],
+    "metadata": {"num_comments": 9, "subreddit": "entrepreneur"}
+  },
+  {
+    "id": "reddit_post_5",
+    "source": "reddit",
+    "source_type": "unstructured",
+    "content": "Rural edtech in Pakistan is completely broken. Platforms charge in USD for courses, which is insane given our buying power. Also, video streaming is too heavy for standard mobile internet in villages.",
+    "url": "https://reddit.com/r/pakistan/comments/rural_edtech_broken",
+    "score": 38,
+    "timestamp": "2026-05-11T14:10:00",
+    "author": "teach_pk",
+    "domain_tags": ["pakistan"],
+    "metadata": {"num_comments": 15, "subreddit": "pakistan"}
+  },
+  {
+    "id": "reddit_post_6",
+    "source": "reddit",
+    "source_type": "unstructured",
+    "content": "Last-mile courier delivery in Lahore is a nightmare. Express delivery still takes 4 days, and COD reconciliation takes 2 weeks for sellers! We desperately need real-time tracking and automated cash recovery.",
+    "url": "https://reddit.com/r/startups/comments/last_mile_delivery_issues",
+    "score": 52,
+    "timestamp": "2026-05-13T09:15:00",
+    "author": "lahore_ecom_guy",
+    "domain_tags": ["startups"],
+    "metadata": {"num_comments": 22, "subreddit": "startups"}
+  },
+  {
+    "id": "reddit_post_7",
+    "source": "reddit",
+    "source_type": "unstructured",
+    "content": "Are there any local freelance escrow services in Pakistan? Too many local clients run away without paying after the work is done, and Upwork/Fiverr are too expensive for small local jobs.",
+    "url": "https://reddit.com/r/freelance/comments/escrow_pk_freelance",
+    "score": 31,
+    "timestamp": "2026-05-16T18:00:00",
+    "author": "designer_fatima",
+    "domain_tags": ["freelance"],
+    "metadata": {"num_comments": 14, "subreddit": "freelance"}
+  },
+  {
+    "id": "reddit_post_8",
+    "source": "reddit",
+    "source_type": "unstructured",
+    "content": "Every time I receive foreign remittances from clients, the bank takes a huge cut or delays the payment for 5 days asking for purpose code forms and useless documentation. When will 1Link or direct rails solve this?",
+    "url": "https://reddit.com/r/pakistan/comments/remittance_delays_pk",
+    "score": 73,
+    "timestamp": "2026-05-17T10:22:00",
+    "author": "remittance_complainer",
+    "domain_tags": ["pakistan", "freelance"],
+    "metadata": {"num_comments": 41, "subreddit": "pakistan"}
+  }
+]
